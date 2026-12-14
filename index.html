@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=1a2326a5-d624-4760-b415-1318ef255c93
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ميار الإمام | كورس المودريشن وفن البيع</title>
+  <meta name="description" content="كورس عملي في المودريشن وفن البيع مع ميار الإمام: من أول رسالة بتوصل لحد ما العميل يستلم ويرجع تاني.">
+  <meta name="theme-color" content="#FBF7F2">
+
+
+
+  <!--
+    ======================================================
+    النسخة النهائية — باليت «أ» روز وكريم
+    كريمي #FBF7F2 · روز معتّق #C4737F · ذهبي مطفي #C9A227 · فحمي دافي #3B2F2E · أبيض #FFFFFF
+    درجات مساعدة للتباين (AA):
+    - روز غامق للأزرار والنصوص: #9C4F5C (أبيض عليه 5.7:1 / على الكريمي 5.3:1)
+    - ذهبي غامق للنصوص الصغيرة: #7A6110 (على الكريمي 5.5:1)
+    - نص ثانوي: #64524F (على الكريمي 6.9:1)
+    الروز #C4737F والذهبي #C9A227 للزخارف والحدود بس، مش للنص.
+    الاسم والسعر ورقم الدفع وروابط واتساب بتتغير من بلوك CONFIG في أول السكربت تحت.
+    ======================================================
+  -->
+
+  <style>
+    /* =========================================================
+       ١) المتغيرات (Design Tokens)
+       ========================================================= */
+    :root {
+      --rose: #C4737F;
+      --rose-deep: #9C4F5C;
+      --rose-deeper: #8E4552;
+      --blush: #F6E7E5;
+      --blush-2: #FBEFEC;
+      --gold: #C9A227;
+      --gold-text: #7A6110;
+      --gold-soft: rgba(201, 162, 39, .4);
+      --hair: rgba(201, 162, 39, .35);
+      --hair-strong: rgba(201, 162, 39, .8);
+      --cream: #FBF7F2;
+      --cream-2: #F4EBE5;
+      --white: #FFFFFF;
+      --ink: #3B2F2E;
+      --muted: #64524F;
+
+      --font: "Segoe UI", Tahoma, "Noto Sans Arabic", "Cairo", system-ui, sans-serif;
+
+      /* سلّم الأحجام — ٤ أحجام أساسية فقط */
+      --fs-1: clamp(2.125rem, 1.4rem + 3.6vw, 3.375rem);
+      --fs-2: clamp(1.625rem, 1.2rem + 1.9vw, 2.375rem);
+      --fs-3: 1.1875rem;
+      --fs-4: 1rem;
+
+      --lh-tight: 1.35;
+      --lh-body: 1.9;
+
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 40px;
+      --space-5: 56px;
+      --section-y: 72px;
+
+      --radius-sm: 10px;
+      --radius: 18px;
+      --radius-lg: 28px;
+
+      --dur: 200ms;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+
+      --container: 1120px;
+      --gutter: 20px;
+      --header-h: 64px;
+    }
+
+    /* =========================================================
+       ٢) Reset & أساسيات
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 12px); }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: var(--fs-4);
+      line-height: var(--lh-body);
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    h1, h2, h3 { line-height: var(--lh-tight); letter-spacing: normal; color: var(--ink); }
+    h1, h2 { font-weight: 800; }
+    h3 { font-weight: 700; }
+    ul, ol { padding: 0; list-style: none; }
+    a { color: inherit; }
+    svg { display: block; flex-shrink: 0; }
+    img, svg, video { max-width: 100%; }
+    p, li, h1, h2, h3, summary { overflow-wrap: anywhere; }
+
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 2px solid var(--rose-deep);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 12px;
+      top: -60px;
+      z-index: 200;
+      background: var(--rose-deep);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: top var(--dur) var(--ease);
+    }
+    .skip-link:focus { top: 12px; }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+
+    /* =========================================================
+       ٣) Layout عام + عناصر مشتركة
+       ========================================================= */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .section {
+      position: relative;
+      padding-block: var(--section-y);
+    }
+    .section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      margin-inline: auto;
+      width: min(calc(var(--container) - 2 * var(--gutter)), calc(100% - 2 * var(--gutter)));
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
+      opacity: .5;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto var(--space-5);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-text);
+      font-size: var(--fs-4);
+      font-weight: 700;
+      margin-bottom: var(--space-1);
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .section-title { font-size: var(--fs-2); }
+    .section-sub {
+      margin-top: var(--space-2);
+      color: var(--muted);
+    }
+    .temp-tag {
+      display: inline-block;
+      margin-top: var(--space-2);
+      padding: 2px 14px;
+      border-radius: 999px;
+      border: 1px dashed var(--gold);
+      color: var(--gold-text);
+      background: var(--white);
+      font-weight: 500;
+    }
+    .gold-rule {
+      height: 1px;
+      border: 0;
+      margin: 0;
+      background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+      opacity: .7;
+    }
+
+    /* =========================================================
+       ٤) الأزرار
+       ========================================================= */
+    .btn {
+      --btn-bg: var(--rose-deep);
+      --btn-fg: var(--white);
+      --btn-bd: var(--rose-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: 1px solid var(--btn-bd);
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font: inherit;
+      font-weight: 700;
+      font-size: var(--fs-4);
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        transform var(--dur) var(--ease),
+        background-color var(--dur) var(--ease),
+        border-color var(--dur) var(--ease),
+        color var(--dur) var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); transition-duration: 150ms; }
+    .btn--primary { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+    .btn--primary:hover { --btn-bg: var(--rose-deeper); --btn-bd: var(--gold); }
+    .btn--ghost {
+      --btn-bg: transparent;
+      --btn-fg: var(--rose-deep);
+      --btn-bd: var(--rose-deep);
+    }
+    .btn--ghost:hover { --btn-bg: var(--rose-deep); --btn-fg: var(--white); }
+    .btn--sm { min-height: 42px; padding: 8px 20px; }
+    .btn--block { width: 100%; }
+    .btn svg { width: 18px; height: 18px; transition: transform var(--dur) var(--ease); }
+    .btn:hover svg { transform: translateX(-3px); }
+
+    /* =========================================================
+       ٥) الهيدر الثابت
+       ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 247, 242, .9);
+      -webkit-backdrop-filter: saturate(140%) blur(10px);
+      backdrop-filter: saturate(140%) blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--dur) var(--ease);
+    }
+    .site-header.is-scrolled { border-bottom-color: var(--hair); }
+    .site-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: var(--header-h);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: var(--fs-3);
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand__mark {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--blush);
+      color: var(--gold-text);
+      border: 1px solid var(--gold);
+    }
+    .brand__mark svg { width: 16px; height: 16px; }
+
+    /* =========================================================
+       ٦) الهيرو
+       ========================================================= */
+    .hero {
+      position: relative;
+      padding-block: var(--space-4) var(--section-y);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset-inline-end: -20%;
+      top: -15%;
+      width: 70vmax; height: 70vmax;
+      background: radial-gradient(closest-side, rgba(196, 115, 127, .12), transparent 70%);
+      pointer-events: none;
+    }
+    .hero__grid {
+      position: relative;
+      display: grid;
+      gap: var(--space-4);
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold-text);
+      font-size: var(--fs-4);
+      font-weight: 500;
+      margin-bottom: var(--space-3);
+    }
+    .badge__dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 0 4px rgba(196, 115, 127, .18);
+    }
+    .hero__title { font-size: var(--fs-1); }
+    .hero__title .accent {
+      position: relative;
+      color: var(--rose-deep);
+    }
+    .hero__title .accent::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: .1em;
+      height: .14em;
+      background: var(--gold);
+      opacity: .35;
+      border-radius: 4px;
+      z-index: -1;
+    }
+    .hero__lead {
+      margin-top: var(--space-3);
+      font-size: var(--fs-3);
+      color: var(--muted);
+      max-width: 32em;
+    }
+    .hero__lead strong { color: var(--ink); font-weight: 700; }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: var(--space-4);
+    }
+    .hero__note {
+      margin-top: var(--space-3);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--hair);
+      max-width: 32em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hero__note svg { width: 16px; height: 16px; color: var(--gold-text); }
+    .hero__note a { color: var(--rose-deep); font-weight: 700; }
+
+    /* بلوك صورة الهيرو (مونوجرام — تكوين فاتح) */
+    .hero__media {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gold-soft);
+      background:
+        repeating-linear-gradient(135deg, rgba(201, 162, 39, .07) 0 1px, transparent 1px 18px),
+        radial-gradient(90% 70% at 85% 0%, rgba(196, 115, 127, .22), transparent 60%),
+        radial-gradient(70% 60% at 0% 100%, rgba(201, 162, 39, .12), transparent 60%),
+        linear-gradient(155deg, var(--blush) 0%, var(--blush-2) 50%, var(--cream) 100%);
+    }
+    .hero__media::before {
+      content: "";
+      position: absolute;
+      inset: -25%;
+      background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, .55) 50%, transparent 58%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .hero__media::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(201, 162, 39, .35);
+      border-radius: calc(var(--radius-lg) - 10px);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .monogram {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-3);
+    }
+    .monogram__svg { width: min(46vw, 220px); height: auto; }
+    .monogram__caption {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(255, 255, 255, .75);
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .monogram__caption svg { width: 16px; height: 16px; color: var(--gold-text); }
+    [data-image-slot] > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* =========================================================
+       ٧) عن المدربة
+       ========================================================= */
+    .about {
+      display: grid;
+      gap: var(--space-4);
+      align-items: center;
+      justify-items: center;
+      text-align: center;
+    }
+    .img-ph {
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--ink);
+      font-weight: 500;
+      background:
+        repeating-linear-gradient(135deg, rgba(201, 162, 39, .07) 0 1px, transparent 1px 16px),
+        radial-gradient(120% 90% at 85% 10%, rgba(196, 115, 127, .22), transparent 55%),
+        linear-gradient(160deg, var(--blush), var(--cream) 75%);
+    }
+    .img-ph__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(255, 255, 255, .75);
+    }
+    .about__photo {
+      width: min(240px, 70vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      box-shadow: 0 0 0 8px var(--cream), 0 0 0 9px var(--gold);
+    }
+    .about__name { font-size: var(--fs-2); }
+    .about__role { color: var(--rose-deep); font-weight: 700; margin-top: 4px; }
+    .about__bio { margin-top: var(--space-2); color: var(--muted); display: grid; gap: var(--space-1); max-width: 36em; }
+    .about__tags {
+      display: flex; flex-wrap: wrap; gap: var(--space-1);
+      justify-content: center;
+      margin-top: var(--space-3);
+    }
+    .tag {
+      padding: 4px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--hair);
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    /* =========================================================
+       ٨) محتوى الكورس (Accordion + دروس)
+       ========================================================= */
+    .modules { display: grid; gap: 12px; max-width: 860px; margin-inline: auto; }
+    .acc {
+      background: var(--white);
+      border: 1px solid var(--hair);
+      border-radius: var(--radius);
+      transition: border-color var(--dur) var(--ease);
+    }
+    .acc:hover, .acc[open] { border-color: var(--hair-strong); }
+    .acc summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: var(--fs-3);
+      color: var(--ink);
+      border-radius: var(--radius);
+    }
+    .acc summary::-webkit-details-marker { display: none; }
+    .acc__num {
+      flex-shrink: 0;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      border: 1px solid var(--gold);
+      color: var(--gold-text);
+      font-size: var(--fs-4);
+    }
+    .acc__title { flex: 1; min-width: 0; }
+    .acc__meta {
+      flex-shrink: 0;
+      font-size: var(--fs-4);
+      font-weight: 500;
+      color: var(--muted);
+      border: 1px solid var(--hair);
+      padding: 2px 12px;
+      border-radius: 999px;
+    }
+    .acc__chev {
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      color: var(--rose-deep);
+      transition: transform var(--dur) var(--ease);
+    }
+    .acc[open] .acc__chev { transform: rotate(180deg); }
+    .acc__body {
+      padding: 0 20px 24px;
+      margin-inline-start: 52px;
+      color: var(--muted);
+    }
+
+    .lesson-group + .lesson-group { margin-top: var(--space-3); }
+    .lesson-group__title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: var(--fs-4);
+      font-weight: 700;
+      color: var(--gold-text);
+      margin-bottom: 12px;
+    }
+    .lesson-group__title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--hair);
+    }
+    .lessons { display: grid; gap: 14px; }
+    .lesson {
+      position: relative;
+      padding-inline-start: 18px;
+    }
+    .lesson::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: .8em;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+    }
+    .lesson__title { color: var(--ink); font-weight: 500; line-height: 1.7; }
+    .lesson__work {
+      margin-top: 2px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .lesson__work-label {
+      display: inline-block;
+      margin-inline-end: 6px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--blush);
+      color: var(--rose-deep);
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    /* =========================================================
+       ٩) بعد الكورس (كروت)
+       ========================================================= */
+    .features {
+      display: grid;
+      gap: var(--space-3);
+    }
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      background: var(--white);
+      border: 1px solid var(--hair);
+      border-radius: var(--radius);
+      padding: var(--space-3);
+      transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+    .feature:hover {
+      transform: translateY(-2px);
+      border-color: var(--hair-strong);
+    }
+    .feature__icon {
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      background: var(--blush);
+      color: var(--rose-deep);
+      border: 1px solid var(--gold-soft);
+    }
+    .feature__icon svg { width: 24px; height: 24px; }
+    .feature h3 { font-size: var(--fs-3); line-height: 1.5; }
+
+    /* =========================================================
+       ١٠) تفاصيل الكورس
+       ========================================================= */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-2);
+      max-width: 960px;
+      margin-inline: auto;
+    }
+    .fact {
+      background: var(--white);
+      border: 1px solid var(--hair);
+      border-radius: var(--radius);
+      padding: var(--space-3);
+      display: grid;
+      gap: 4px;
+      transition: border-color var(--dur) var(--ease);
+    }
+    .fact:hover { border-color: var(--hair-strong); }
+    .fact__icon { width: 26px; height: 26px; color: var(--rose-deep); margin-bottom: var(--space-1); }
+    .fact__label { color: var(--gold-text); font-weight: 700; }
+    .fact__value { color: var(--ink); font-size: var(--fs-3); font-weight: 700; line-height: 1.5; }
+
+    /* =========================================================
+       ١١) الآراء (شكل شهادات)
+       ========================================================= */
+    .testimonials { display: grid; gap: var(--space-3); }
+    .t-card {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--hair);
+      border-radius: var(--radius);
+      padding: var(--space-4) var(--space-3) var(--space-3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-2);
+      transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+    .t-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(201, 162, 39, .2);
+      border-radius: calc(var(--radius) - 4px);
+      pointer-events: none;
+    }
+    .t-card:hover { transform: translateY(-2px); border-color: var(--hair-strong); }
+    .t-card__quote { width: 40px; height: 30px; color: var(--gold); transform: scaleX(-1); }
+    .t-card blockquote {
+      margin: 0;
+      color: var(--ink);
+      font-size: var(--fs-3);
+      font-weight: 500;
+      max-width: 22em;
+    }
+    .t-card__who {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: var(--space-2);
+      width: 100%;
+      border-top: 1px solid var(--hair);
+    }
+    .t-card__avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--blush);
+      border: 1px solid var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .t-card__name { font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .t-card__role { color: var(--muted); line-height: 1.4; }
+    .placeholder-note { text-align: center; margin-top: var(--space-3); color: var(--muted); }
+
+    /* =========================================================
+       ١٢) السعر
+       ========================================================= */
+    .pricing-wrap {
+      position: relative;
+      max-width: 520px;
+      margin-inline: auto;
+      padding-top: 18px;
+    }
+    .pricing-badge {
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      margin-inline: auto;
+      width: max-content;
+      max-width: calc(100% - 32px);
+      z-index: 3;
+      padding: 4px 18px;
+      border-radius: 999px;
+      background: var(--blush);
+      border: 1px solid var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1.7;
+    }
+    .pricing {
+      position: relative;
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5) var(--space-3) var(--space-4);
+      box-shadow: 0 30px 60px -42px rgba(156, 79, 92, .4);
+      overflow: hidden;
+      text-align: center;
+    }
+    .pricing::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid var(--gold-soft);
+      border-radius: calc(var(--radius-lg) - 8px);
+      pointer-events: none;
+    }
+    .pricing::after {
+      content: "";
+      position: absolute;
+      top: -40%; inset-inline-start: -30%;
+      width: 80%; height: 80%;
+      background: radial-gradient(closest-side, rgba(196, 115, 127, .12), transparent);
+      pointer-events: none;
+    }
+    .pricing > * { position: relative; z-index: 1; }
+    .pricing__label { color: var(--gold-text); font-weight: 700; }
+    .pricing__title { font-size: var(--fs-3); margin-top: 4px; }
+    .pricing__price {
+      margin: var(--space-3) 0 4px;
+      font-size: var(--fs-1);
+      font-weight: 800;
+      line-height: var(--lh-tight);
+      color: var(--rose-deep);
+    }
+    .pricing__hint { color: var(--muted); }
+    .pricing hr {
+      border: 0;
+      height: 1px;
+      margin: var(--space-3) 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: .6;
+    }
+    .pricing__list { display: grid; gap: 12px; text-align: start; margin-bottom: var(--space-4); }
+    .pricing__list li { display: flex; gap: 12px; align-items: flex-start; }
+    .pricing__list svg { width: 22px; height: 22px; color: var(--rose); margin-top: 4px; }
+    .pricing__guarantee,
+    .pricing__foot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      line-height: 1.6;
+    }
+    .pricing__guarantee { margin-top: var(--space-2); color: var(--muted); }
+    .pricing__guarantee svg { width: 18px; height: 18px; color: var(--gold-text); }
+    .pricing__foot {
+      margin-top: var(--space-2);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--gold-soft);
+      color: var(--rose-deep);
+      font-weight: 500;
+    }
+    .pricing__foot svg { width: 18px; height: 18px; }
+
+    /* =========================================================
+       ١٣) إزاي تحجزي
+       ========================================================= */
+    .steps {
+      display: grid;
+      gap: var(--space-3);
+      counter-reset: step;
+    }
+    .step {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--hair);
+      border-radius: var(--radius);
+      padding: var(--space-3);
+      transition: border-color var(--dur) var(--ease);
+    }
+    .step:hover { border-color: var(--hair-strong); }
+    .step__num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--rose-deep);
+      color: var(--white);
+      font-weight: 700;
+      border: 1px solid var(--gold);
+    }
+    .step h3 { font-size: var(--fs-3); margin: var(--space-2) 0 var(--space-1); }
+    .step p { color: var(--muted); }
+    .step bdi { color: var(--ink); font-weight: 700; }
+
+    /* =========================================================
+       ١٤) الأسئلة الشائعة
+       ========================================================= */
+    .faq { display: grid; gap: 10px; max-width: 780px; margin-inline: auto; }
+    .faq .acc summary { padding-block: 16px; }
+    .faq .acc__body { margin-inline-start: 0; }
+    .faq__icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      border: 1px solid var(--gold);
+      color: var(--gold-text);
+      transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+    .faq__icon svg { width: 14px; height: 14px; }
+    .faq .acc[open] .faq__icon { transform: rotate(45deg); background: var(--rose-deep); color: var(--white); border-color: var(--rose-deep); }
+
+    /* =========================================================
+       ١٥) CTA ختامي + الفوتر
+       ========================================================= */
+    .final-cta { text-align: center; }
+    .final-cta .btn { margin-top: var(--space-4); }
+
+    .site-footer {
+      background: var(--cream-2);
+      color: var(--muted);
+      border-top: 1px solid var(--hair);
+      padding-block: var(--space-5) var(--space-4);
+    }
+    .site-footer .container {
+      display: grid;
+      gap: var(--space-3);
+      justify-items: center;
+      text-align: center;
+    }
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--rose-deep);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--dur) var(--ease);
+    }
+    .footer-link:hover { border-bottom-color: var(--rose-deep); }
+    .footer-link svg { width: 18px; height: 18px; }
+    .site-footer .gold-rule { width: 100%; max-width: 420px; opacity: .55; }
+
+    /* =========================================================
+       ١٦) زرار الحجز الثابت للموبايل
+       ========================================================= */
+    .mobile-cta {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 90;
+      padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+      background: rgba(251, 247, 242, .94);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--hair);
+    }
+    .js .mobile-cta {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(100%);
+      transition:
+        transform 250ms var(--ease),
+        opacity 250ms var(--ease),
+        visibility 0s linear 250ms;
+    }
+    .js .mobile-cta.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition-delay: 0s;
+    }
+    body { padding-bottom: 76px; }
+
+    /* =========================================================
+       ١٧) حركات الظهور (تحترم reduced-motion)
+       ========================================================= */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 250ms var(--ease), transform 250ms var(--ease);
+    }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    /* =========================================================
+       ١٨) Breakpoints — ٦٤٠ و ٩٦٠
+       ========================================================= */
+    @media (min-width: 640px) {
+      :root { --gutter: 28px; --section-y: 96px; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .testimonials { grid-template-columns: repeat(2, 1fr); }
+      .testimonials .t-card:last-child { grid-column: 1 / -1; }
+      .pricing { padding: var(--space-5) var(--space-4) var(--space-4); }
+      .mobile-cta { display: none; }
+      body { padding-bottom: 0; }
+    }
+
+    @media (min-width: 960px) {
+      :root { --section-y: 112px; --header-h: 72px; }
+      .hero { padding-top: var(--space-5); }
+      .hero__grid { grid-template-columns: 1.1fr .9fr; gap: var(--space-5); }
+      .hero__media { aspect-ratio: 4 / 4.6; max-height: 560px; }
+      .features { grid-template-columns: repeat(3, 1fr); }
+      .testimonials { grid-template-columns: repeat(3, 1fr); }
+      .testimonials .t-card:last-child { grid-column: auto; }
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .about {
+        grid-template-columns: auto 1fr;
+        gap: var(--space-5);
+        text-align: start;
+        justify-items: start;
+        max-width: 900px;
+        margin-inline: auto;
+      }
+      .about__photo { width: 280px; }
+      .about__tags { justify-content: flex-start; }
+    }
+
+    @media (max-width: 360px) {
+      :root { --gutter: 16px; }
+      .brand { font-size: var(--fs-4); gap: 8px; }
+      .brand__mark { width: 28px; height: 28px; }
+      .btn--sm { padding: 8px 14px; }
+      .hero__actions .btn { width: 100%; }
+      .acc summary { padding: 16px 14px; gap: 10px; }
+      .acc__meta { display: none; }
+      .acc__body { margin-inline-start: 0; padding-inline: 14px; }
+      .pricing { padding-inline: var(--space-2); }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">انتقل للمحتوى</a>
+
+  <!-- =========================================================
+       ١) الهيدر الثابت
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <a class="brand" href="#top" data-brand-label aria-label="ميار الإمام — الرجوع لأعلى الصفحة">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7L12 16.3 7 19l1-5.7-4-4 5.4-.7z"/></svg>
+        </span>
+        <span data-brand>ميار الإمام</span>
+      </a>
+      <!-- زرار واتساب ١ — اللينك بيتبني من CONFIG، ودي القيمة الاحتياطية -->
+      <a class="btn btn--primary btn--sm" data-wa href="https://wa.me/201033205818?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D9%8A%D8%A7%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D9%85%D9%88%D8%AF%D8%B1%D9%8A%D8%B4%D9%86%20%D9%88%D9%81%D9%86%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B9" target="_blank" rel="noopener noreferrer">احجزي مكانك</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- =========================================================
+         ٢) الهيرو
+         ========================================================= -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="badge"><span class="badge__dot" aria-hidden="true"></span>موديولين عمليين في المودريشن والبيع</span>
+          <h1 class="hero__title" id="heroTitle">
+            المودريشن <span class="accent">وفن البيع</span> — من أول رسالة لحد ما العميل يرجع تاني
+          </h1>
+          <p class="hero__lead">
+            كورس عملي مع <strong data-brand>ميار الإمام</strong> في إدارة الرسائل والتعليقات، والرد على العملاء، والبيع من الشات.
+          </p>
+          <div class="hero__actions">
+            <!-- زرار واتساب ٢ -->
+            <a class="btn btn--primary" data-wa href="https://wa.me/201033205818?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D9%8A%D8%A7%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D9%85%D9%88%D8%AF%D8%B1%D9%8A%D8%B4%D9%86%20%D9%88%D9%81%D9%86%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B9" target="_blank" rel="noopener noreferrer">
+              احجزي مكانك
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#curriculum">شوفي محتوى الكورس</a>
+          </div>
+          <p class="hero__note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+            الحجز والدفع على واتساب — <a href="#booking">شوفي الخطوات</a>
+          </p>
+        </div>
+
+        <!--
+          🖼️ مساحة صورة الهيرو (data-image-slot="hero-main"):
+          لتبديلها بصورة حقيقية — احذفي <div class="monogram"> وحطي مكانه:
+          <img src="hero.jpg" alt="وصف الصورة" width="900" height="1035">
+          وعدّلي الـ aria-label أو احذفي role="img".
+        -->
+        <div class="hero__media" data-image-slot="hero-main" role="img" aria-label="مساحة مخصصة لصورة رئيسية">
+          <div class="monogram" aria-hidden="true">
+            <div style="position: relative; width: min(46vw, 220px); aspect-ratio: 1; display: grid; place-items: center;">
+              <svg viewBox="0 0 200 200" fill="none" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+                <defs>
+                  <linearGradient id="mgGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#D9B84A"/>
+                    <stop offset=".5" stop-color="#C9A227"/>
+                    <stop offset="1" stop-color="#A8861C"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="94" stroke="url(#mgGold)" stroke-width="1"/>
+                <circle cx="100" cy="100" r="86" stroke="url(#mgGold)" stroke-width=".6" opacity=".55"/>
+                <path d="M100 2v8M100 190v8M2 100h8M190 100h8" stroke="url(#mgGold)" stroke-width="1" stroke-linecap="round"/>
+              </svg>
+              <span dir="rtl" style="position: relative; font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Cairo", system-ui, sans-serif; font-weight: 700; font-size: clamp(3.25rem, 15vw, 5.5rem); line-height: 1; color: #C9A227; letter-spacing: normal; transform: translateY(-.06em);">م</span>
+            </div>
+            <span class="monogram__caption">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+              مساحة صورة
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ٣) عن المدربة — ميار بس
+         ========================================================= -->
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <div class="about">
+          <!-- 🖼️ مساحة صورة المدربة (data-image-slot="trainer"): احذفي الـ span وحطي <img src="mayar.jpg" alt="ميار الإمام"> -->
+          <div class="about__photo img-ph reveal" data-image-slot="trainer" role="img" aria-label="مساحة مخصصة لصورة المدربة">
+            <span class="img-ph__label">مساحة صورة</span>
+          </div>
+          <div class="reveal">
+            <span class="eyebrow">عن المدربة</span>
+            <h2 class="about__name" id="aboutTitle" data-brand>ميار الإمام</h2>
+            <p class="about__role">[مسمى مؤقت]</p>
+            <div class="about__bio">
+              <p>[نبذة مؤقتة] سطر أول عن خبرة ميار العملية في المودريشن وخدمة العملاء.</p>
+              <p>[نبذة مؤقتة] سطر تاني عن نوع البراندات والمجالات اللي اشتغلت فيها.</p>
+              <p>[نبذة مؤقتة] سطر تالت عن طريقتها في التدريب.</p>
+            </div>
+            <div class="about__tags" aria-label="مجالات الخبرة">
+              <span class="tag">مودريشن</span>
+              <span class="tag">سيلز</span>
+              <span class="tag">خدمة عملاء</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ٤) محتوى الكورس — موديولين بترتيب سير الشغل
+         ========================================================= -->
+    <section class="section" id="curriculum" aria-labelledby="curriculumTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">خطوة بخطوة</span>
+          <h2 class="section-title" id="curriculumTitle">محتوى الكورس</h2>
+          <p class="section-sub">الدروس مترتبة زي سير الشغل الحقيقي: من أول رسالة بتوصل لحد ما العميل يستلم ويرجع تاني. وتحت كل درس سطر بيقولك هتعملي إيه في الشغل.</p>
+        </div>
+
+        <div class="modules">
+
+          <!-- ===== الموديول الأول ===== -->
+          <details class="acc reveal" open>
+            <summary>
+              <span class="acc__num" aria-hidden="true">١</span>
+              <span class="acc__title">المودريتور وإدارة السوشيال ميديا</span>
+              <span class="acc__meta">١٩ درس</span>
+              <svg class="acc__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="acc__body">
+
+              <div class="lesson-group">
+                <h3 class="lesson-group__title">قبل ما تبدأي الشيفت</h3>
+                <ul class="lessons">
+                  <li class="lesson">
+                    <p class="lesson__title">مين المودريتور ودوره الحقيقي في نجاح البراند</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تعرفي مسؤولياتك في الشيفت وحدود دورك.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">المهارات الشخصية اللي لازم تكون عند أي مودريتور شاطر</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تحددي المهارات اللي محتاجة تقويها في شغلك اليومي.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">استخدام Meta Business Suite باحتراف</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تجهزي الأداة اللي هتشتغلي عليها قبل أول رسالة.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">إدارة الرسائل والتعليقات من مكان واحد</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تتابعي كل الرسائل والتعليقات من شاشة واحدة من غير ما حاجة تفوتك.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">إدارة أكتر من صفحة في نفس الوقت</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تتنقلي بين الصفحات من غير ما تخلطي الردود أو الأسعار.</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="lesson-group">
+                <h3 class="lesson-group__title">أول رسالة وأول رد</h3>
+                <ul class="lessons">
+                  <li class="lesson">
+                    <p class="lesson__title">الرد في أول دقيقة</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تردي على الرسالة الجديدة بسرعة بأول رد يفتح الكلام.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">فهم سيكولوجية العميل وأنواع الشخصيات المختلفة</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تعرفي نوع العميل من أول كام رسالة.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">نبرة الرد حسب نوع العميلة</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تظبطي أسلوب ردك حسب الشخصية اللي قدامك.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">قاعدة الـ٣ خطوات للرد الاحترافي على العملاء</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تبني كل رد على خطوات ثابتة وواضحة.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">إنشاء واستخدام الردود المحفوظة لتوفير الوقت</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تردي على الأسئلة المتكررة بسرعة ومن غير أخطاء.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">سكربتات ردود جاهزة</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تستخدمي سكربت جاهز للمواقف الشائعة وتعدّليه حسب الحالة.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">التعامل مع الشكاوى والعملاء الغاضبين باحترافية</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تهدّي الموقف وتوصلي لحل من غير ما الكلام يتصاعد.</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="lesson-group">
+                <h3 class="lesson-group__title">تنظيم الشات والصفحة</h3>
+                <ul class="lessons">
+                  <li class="lesson">
+                    <p class="lesson__title">تنظيم العملاء باستخدام Labels و Notes</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تعلّمي كل محادثة بحالتها عشان أي حد يكمّل بعدك.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">إدارة التعليقات والحالات المختلفة (Spam - Hide - Delete)</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تقرري تتصرفي إزاي مع كل تعليق على البوست.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">إعداد الردود التلقائية والأتمتة الذكية</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تجهزي ردود تلقائية للأسئلة المتكررة وبرّه مواعيد الشغل.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">جدولة المحتوى وتنظيم المهام</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>ترتبي مهام الشيفت والبوستات المجدولة.</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="lesson-group">
+                <h3 class="lesson-group__title">آخر الشيفت</h3>
+                <ul class="lessons">
+                  <li class="lesson">
+                    <p class="lesson__title">تسليم الشيفت بين المودريتورز</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تسلّمي الشيفت بملخص واضح للمحادثات المفتوحة.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">قراءة وتحليل الإحصائيات وتحسين الأداء</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تقرئي أرقام الصفحة وتعرفي المشكلة فين.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">مؤشرات الأداء: سرعة الرد، معدل التحويل، الشكاوى</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تتابعي المؤشرات دي وتطلعي منها تقرير يومي.</p>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </details>
+
+          <!-- ===== الموديول الثاني ===== -->
+          <details class="acc reveal">
+            <summary>
+              <span class="acc__num" aria-hidden="true">٢</span>
+              <span class="acc__title">فن البيع والإقناع</span>
+              <span class="acc__meta">١٦ درس</span>
+              <svg class="acc__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="acc__body">
+
+              <div class="lesson-group">
+                <h3 class="lesson-group__title">من الاستفسار للأوردر</h3>
+                <ul class="lessons">
+                  <li class="lesson">
+                    <p class="lesson__title">تحويل أي استفسار إلى أوردر ناجح</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تمشي بالمحادثة من السؤال لحد تأكيد الأوردر.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">كتابة ردود بيعية تقنع العميل وتزوّد المبيعات</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تكتبي رد يوضّح قيمة المنتج قبل السعر وبعده.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">التعامل مع اعتراضات العملاء باحترافية</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تردي على «غالي» و«هفكر» بهدوء ومن غير ضغط.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">بنك اعتراضات جاهز</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>يبقى عندك ردود مجهّزة لأشهر الاعتراضات اللي بتتكرر.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">مهارات البيع الإضافي (Up-Selling &amp; Cross-Selling)</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تقترحي منتج مكمّل أو أعلى في الوقت المناسب.</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="lesson-group">
+                <h3 class="lesson-group__title">بعد الأوردر لحد ما العميل يرجع تاني</h3>
+                <ul class="lessons">
+                  <li class="lesson">
+                    <p class="lesson__title">متابعة الأوردر مع الشحن</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تردي على «الأوردر فين؟» وتتابعي مع الشحن لحد الاستلام.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">إدارة الاستبدال والاسترجاع جوه الشات</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تمشي الطلب حسب سياسة البراند بخطوات واضحة للعميل.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">التصعيد: إمتى تسلّمي المشكلة لغيرك</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تعرفي الحالة اللي محتاجة مشرف أو قسم تاني وتسلّميها بملخص واضح.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">المودريشن الاستباقي والتعامل مع الأزمات قبل حدوثها</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تلاحظي المشكلة المتكررة وتتصرفي قبل ما تكبر.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">بناء علاقة قوية مع العميل وتحويله لعميل دائم</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تتابعي مع العميل بعد الاستلام وتفتحي باب للطلب الجاي.</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="lesson-group">
+                <h3 class="lesson-group__title">الفريق والكارير</h3>
+                <ul class="lessons">
+                  <li class="lesson">
+                    <p class="lesson__title">مهارات القيادة وإدارة فرق المودريتورز</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>توزّعي الشغل على الفريق وتتابعي أداءه.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">التعاون مع فرق التسويق والمبيعات وخدمة العملاء</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>توصّلي ملاحظات العملاء للقسم الصح.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">بناء Personal Brand قوية كمودريتور محترف</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تعرضي خبرتك بشكل احترافي أونلاين.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">تجهيز Portfolio احترافي</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تجمعي نماذج من شغلك في ملف واحد.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">التسعير الصحيح للخدمات وإدارة العقود</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تحددي سعر خدمتك وتتفقي على شروط واضحة قبل ما تبدأي.</p>
+                  </li>
+                  <li class="lesson">
+                    <p class="lesson__title">طرق الحصول على فرص عمل وتحقيق دخل مستقر</p>
+                    <p class="lesson__work"><span class="lesson__work-label">هتعملي إيه في الشغل</span>تعرفي تدوّري على الفرص فين وتقدّمي إزاي.</p>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ٥) بعد الكورس هتكون قادر على — نتايج المودريشن بس
+         ========================================================= -->
+    <section class="section" id="outcomes" aria-labelledby="outcomesTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">النتيجة في الشغل</span>
+          <h2 class="section-title" id="outcomesTitle">بعد الكورس هتكون قادر على</h2>
+        </div>
+
+        <ul class="features">
+          <li class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 13h8M8 16h5"/></svg>
+            </div>
+            <h3>إدارة الصفحات والرسائل باحتراف</h3>
+          </li>
+          <li class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg>
+            </div>
+            <h3>التعامل مع كل أنواع العملاء</h3>
+          </li>
+          <li class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+            </div>
+            <h3>زيادة المبيعات من خلال الردود</h3>
+          </li>
+          <li class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 3v2h6V3M9 11h6M9 15h4"/></svg>
+            </div>
+            <h3>تنظيم الشات والتقارير اليومية</h3>
+          </li>
+          <li class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            </div>
+            <h3>متابعة الأوردر مع الشحن</h3>
+          </li>
+          <li class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+            </div>
+            <h3>حل الشكاوى وطلبات الاسترجاع</h3>
+          </li>
+          <li class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </div>
+            <h3>قياس أداء الفريق</h3>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ٦) تفاصيل الكورس — كلها مؤقتة لحد ما تتأكد
+         ========================================================= -->
+    <section class="section" id="details" aria-labelledby="detailsTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">قبل ما تحجزي</span>
+          <h2 class="section-title" id="detailsTitle">تفاصيل الكورس</h2>
+        </div>
+
+        <ul class="facts">
+          <li class="fact reveal">
+            <svg class="fact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <p class="fact__label">مدة الكورس</p>
+            <p class="fact__value">[نص مؤقت]</p>
+          </li>
+          <li class="fact reveal">
+            <svg class="fact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <p class="fact__label">عدد المحاضرات</p>
+            <p class="fact__value">[نص مؤقت]</p>
+          </li>
+          <li class="fact reveal">
+            <svg class="fact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+            <p class="fact__label">طريقة الحضور والوصول</p>
+            <p class="fact__value">[نص مؤقت]</p>
+          </li>
+          <li class="fact reveal">
+            <svg class="fact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5L15 13.5"/></svg>
+            <p class="fact__label">الشهادة</p>
+            <p class="fact__value">[نص مؤقت]</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ٧) الآراء — مؤقتة
+         ========================================================= -->
+    <section class="section" id="testimonials" aria-labelledby="testimonialsTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">آراء</span>
+          <h2 class="section-title" id="testimonialsTitle">قالوا إيه؟</h2>
+        </div>
+
+        <ul class="testimonials">
+          <li class="t-card reveal">
+            <svg class="t-card__quote" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C11 6 5 12 5 21v11h13V20h-8c0-6 4-10 10-12zM43 4c-9 2-15 8-15 17v11h13V20h-8c0-6 4-10 10-12z"/></svg>
+            <blockquote><p>[رأي مؤقت] هنا هيتكتب رأي حقيقي بعد ما يتجمع من المشتركين.</p></blockquote>
+            <div class="t-card__who">
+              <span class="t-card__avatar" aria-hidden="true">ا.م</span>
+              <p class="t-card__name">اسم مؤقت</p>
+              <p class="t-card__role">[وصف مؤقت]</p>
+            </div>
+          </li>
+          <li class="t-card reveal">
+            <svg class="t-card__quote" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C11 6 5 12 5 21v11h13V20h-8c0-6 4-10 10-12zM43 4c-9 2-15 8-15 17v11h13V20h-8c0-6 4-10 10-12z"/></svg>
+            <blockquote><p>[رأي مؤقت] نص قصير للمعاينة — مش رأي حقيقي.</p></blockquote>
+            <div class="t-card__who">
+              <span class="t-card__avatar" aria-hidden="true">ا.م</span>
+              <p class="t-card__name">اسم مؤقت</p>
+              <p class="t-card__role">[وصف مؤقت]</p>
+            </div>
+          </li>
+          <li class="t-card reveal">
+            <svg class="t-card__quote" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C11 6 5 12 5 21v11h13V20h-8c0-6 4-10 10-12zM43 4c-9 2-15 8-15 17v11h13V20h-8c0-6 4-10 10-12z"/></svg>
+            <blockquote><p>[رأي مؤقت] مكان رأي تالت بعد التجربة الفعلية.</p></blockquote>
+            <div class="t-card__who">
+              <span class="t-card__avatar" aria-hidden="true">ا.م</span>
+              <p class="t-card__name">اسم مؤقت</p>
+              <p class="t-card__role">[وصف مؤقت]</p>
+            </div>
+          </li>
+        </ul>
+        <p class="placeholder-note">* الآراء والأسماء مؤقتة لحد ما تتجمع آراء حقيقية.</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ٨) السعر
+         ========================================================= -->
+    <section class="section" id="pricing" aria-labelledby="pricingTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">الاشتراك</span>
+          <h2 class="section-title" id="pricingTitle">السعر</h2>
+        </div>
+
+        <div class="pricing-wrap reveal">
+          <span class="pricing-badge">[شارة مؤقتة]</span>
+          <div class="pricing">
+            <p class="pricing__label">كورس واحد — موديولين</p>
+            <h3 class="pricing__title">المودريشن وفن البيع</h3>
+            <p class="pricing__price" data-price>[سعر مؤقت]</p>
+            <p class="pricing__hint">السعر النهائي هيتحدد لاحقًا</p>
+            <hr aria-hidden="true">
+            <ul class="pricing__list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+                <span>موديول «المودريتور وإدارة السوشيال ميديا» — ١٩ درس</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+                <span>موديول «فن البيع والإقناع» — ١٦ درس</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+                <span>المدة وعدد المحاضرات: [نص مؤقت]</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+                <span>الشهادة: [نص مؤقت]</span>
+              </li>
+            </ul>
+            <!-- زرار واتساب ٣ -->
+            <a class="btn btn--primary btn--block" data-wa href="https://wa.me/201033205818?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D9%8A%D8%A7%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D9%85%D9%88%D8%AF%D8%B1%D9%8A%D8%B4%D9%86%20%D9%88%D9%81%D9%86%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B9" target="_blank" rel="noopener noreferrer">احجزي مكانك</a>
+            <!-- سطر ضمان مؤقت — من غير أي وعد مالي أو سياسة استرجاع لحد ما تتحدد رسميًا -->
+            <p class="pricing__guarantee">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/></svg>
+              [نص مؤقت] سطر الضمان هيتكتب هنا بعد الاتفاق عليه.
+            </p>
+            <p class="pricing__foot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+              الحجز والدفع على واتساب
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ٩) إزاي تحجزي — خطوات مؤقتة
+         ========================================================= -->
+    <section class="section" id="booking" aria-labelledby="bookingTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">خطوات الحجز</span>
+          <h2 class="section-title" id="bookingTitle">إزاي تحجزي</h2>
+          <span class="temp-tag">[خطوات مؤقتة — هتتأكد قبل النشر]</span>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">١</span>
+            <h3>حوّلي قيمة الكورس</h3>
+            <p>على فودافون كاش أو إنستاباي على الرقم: <bdi data-pay-number>[رقم مؤقت]</bdi></p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">٢</span>
+            <h3>ابعتي صورة الإيصال</h3>
+            <p>على واتساب، عشان نأكد الحجز.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">٣</span>
+            <h3>استلمي لينك الوصول</h3>
+            <p>هيوصلك لينك الوصول للكورس أو الجروب.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ١٠) أسئلة شائعة
+         ========================================================= -->
+    <section class="section" id="faq" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">عندك سؤال؟</span>
+          <h2 class="section-title" id="faqTitle">أسئلة شائعة</h2>
+        </div>
+
+        <div class="faq">
+          <details class="acc reveal">
+            <summary>
+              <span class="acc__title">الكورس مناسب لحد مبتدئ؟</span>
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="acc__body"><p>[إجابة مؤقتة]</p></div>
+          </details>
+          <details class="acc reveal">
+            <summary>
+              <span class="acc__title">الكورس أونلاين ولا حضوري؟</span>
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="acc__body"><p>[إجابة مؤقتة]</p></div>
+          </details>
+          <details class="acc reveal">
+            <summary>
+              <span class="acc__title">هقدر أتفرج على المحتوى إمتى؟</span>
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="acc__body"><p>[إجابة مؤقتة]</p></div>
+          </details>
+          <details class="acc reveal">
+            <summary>
+              <span class="acc__title">طرق الدفع المتاحة إيه؟</span>
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="acc__body"><p>[إجابة مؤقتة] فودافون كاش أو إنستاباي — التفاصيل في قسم «إزاي تحجزي».</p></div>
+          </details>
+          <details class="acc reveal">
+            <summary>
+              <span class="acc__title">لو عندي سؤال أثناء الكورس أكلّم مين؟</span>
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="acc__body"><p>[إجابة مؤقتة]</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA ختامي -->
+    <section class="section final-cta" aria-labelledby="finalTitle">
+      <div class="container reveal">
+        <span class="eyebrow">جاهزة؟</span>
+        <h2 class="section-title" id="finalTitle">احجزي مكانك في الكورس</h2>
+        <p class="section-sub">[نص مؤقت] سطر ختامي قصير قبل زرار الحجز.</p>
+        <!-- زرار واتساب ٤ -->
+        <a class="btn btn--primary" data-wa href="https://wa.me/201033205818?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D9%8A%D8%A7%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D9%85%D9%88%D8%AF%D8%B1%D9%8A%D8%B4%D9%86%20%D9%88%D9%81%D9%86%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B9" target="_blank" rel="noopener noreferrer">احجزي مكانك</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       ١١) الفوتر
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <a class="brand" href="#top" data-brand-label aria-label="ميار الإمام — الرجوع لأعلى الصفحة">
+        <span data-brand>ميار الإمام</span>
+      </a>
+      <a class="footer-link" data-wa href="https://wa.me/201033205818?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D9%8A%D8%A7%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D9%85%D9%88%D8%AF%D8%B1%D9%8A%D8%B4%D9%86%20%D9%88%D9%81%D9%86%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B9" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+        تواصلي على واتساب
+      </a>
+      <hr class="gold-rule" aria-hidden="true">
+      <p>© ٢٠٢٦ <span data-brand>ميار الإمام</span> — جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <!-- زرار الحجز الثابت (موبايل بس) — بيظهر بعد الهيرو ويختفي عند قسم السعر -->
+  <div class="mobile-cta" id="mobileCta">
+    <!-- زرار واتساب ٥ -->
+    <a class="btn btn--primary btn--block" data-wa href="https://wa.me/201033205818?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D9%8A%D8%A7%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D9%85%D9%88%D8%AF%D8%B1%D9%8A%D8%B4%D9%86%20%D9%88%D9%81%D9%86%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B9" target="_blank" rel="noopener noreferrer">احجزي مكانك</a>
+  </div>
+
+  <script>
+    /* =========================================================
+       CONFIG — كل القيم اللي ممكن تتغير في مكان واحد
+       (نفس القيم مكتوبة في الـ HTML كـ fallback لو السكربت ما اشتغلش)
+       ========================================================= */
+    var CONFIG = {
+      BRAND_NAME: "ميار الإمام",
+      WHATSAPP_NUMBER: "201033205818",   // الرقم النهائي — صيغة دولية من غير + ولا مسافات
+      PRICE_TEXT: "[سعر مؤقت]",
+      PAY_NUMBER: "[رقم مؤقت]",         // رقم فودافون كاش / إنستاباي
+      WHATSAPP_MESSAGE: "أهلاً ميار، عايزة أحجز مكاني في كورس المودريشن وفن البيع",
+      PAGE_TITLE_SUFFIX: "كورس المودريشن وفن البيع"
+    };
+
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+
+      /* ---------- تطبيق الـ CONFIG ---------- */
+      try {
+        var brand = CONFIG.BRAND_NAME;
+        document.title = brand + ' | ' + CONFIG.PAGE_TITLE_SUFFIX;
+
+        document.querySelectorAll('[data-brand]').forEach(function (el) { el.textContent = brand; });
+        document.querySelectorAll('[data-brand-label]').forEach(function (el) {
+          el.setAttribute('aria-label', brand + ' — الرجوع لأعلى الصفحة');
+        });
+        document.querySelectorAll('[data-price]').forEach(function (el) { el.textContent = CONFIG.PRICE_TEXT; });
+        document.querySelectorAll('[data-pay-number]').forEach(function (el) { el.textContent = CONFIG.PAY_NUMBER; });
+
+        var number = String(CONFIG.WHATSAPP_NUMBER).replace(/\D/g, '');
+        if (number) {
+          var waHref = 'https://wa.me/' + number + '?text=' + encodeURIComponent(CONFIG.WHATSAPP_MESSAGE);
+          document.querySelectorAll('[data-wa]').forEach(function (a) { a.setAttribute('href', waHref); });
+        }
+      } catch (e) { /* الـ fallback في الـ HTML يفضل شغال */ }
+
+      /* ---------- الهيدر + زرار الموبايل + حركات الظهور ---------- */
+      try {
+        var header = document.getElementById('siteHeader');
+        var mobileCta = document.getElementById('mobileCta');
+        var hero = document.querySelector('.hero');
+        var pricing = document.getElementById('pricing');
+        var items = document.querySelectorAll('.reveal');
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        var onScroll = function () {
+          header.classList.toggle('is-scrolled', window.scrollY > 8);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        if ('IntersectionObserver' in window) {
+          var heroVisible = true, pricingVisible = false;
+          var update = function () {
+            mobileCta.classList.toggle('is-visible', !heroVisible && !pricingVisible);
+          };
+          new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(hero);
+          new IntersectionObserver(function (e) { pricingVisible = e[0].isIntersecting; update(); }).observe(pricing);
+
+          if (reduceMotion) {
+            items.forEach(function (el) { el.classList.add('is-in'); });
+          } else {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-in');
+                  io.unobserve(entry.target);
+                }
+              });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+            items.forEach(function (el) { io.observe(el); });
+          }
+        } else {
+          items.forEach(function (el) { el.classList.add('is-in'); });
+          mobileCta.classList.add('is-visible');
+        }
+      } catch (err) {
+        root.classList.remove('js');
+      }
+    })();
+  </script>
+</body>
+      </html>
